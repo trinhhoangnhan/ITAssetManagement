@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Danh sách reference DevExpress WinForms 23.2 dùng chung cho project UI.
+    Khi thêm control DevExpress mới, cập nhật duy nhất file này.
+  -->
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.Data.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.Data.Desktop.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.Data.Desktop.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.Drawing.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <!-- GridControl implements IBasePrintable. IBasePrintable is declared here. -->
+    <Reference Include="DevExpress.Printing.v23.2.Core">
+      <HintPath>$(DevExpressBin)\DevExpress.Printing.v23.2.Core.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.DataAccess.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraPrinting.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraPrinting.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraReports.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.Utils.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraEditors.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraBars.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraBars.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraGrid.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraGrid.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+
+    <!-- Chart references are intentionally declared in ITAssetManagement.UI.csproj for WinForms Designer compatibility. -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Data.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Data.Desktop.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Drawing.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Printing.v23.2.Core.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.DataAccess.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraPrinting.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraReports.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Utils.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraEditors.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraBars.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.Charts.v23.2.Core.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraCharts.v23.2.dll" />
+    <_RequiredDevExpressAssembly Include="$(DevExpressBin)\DevExpress.XtraGrid.v23.2.dll" />
+  </ItemGroup>
+
+  <Target Name="ValidateDevExpressAssemblies" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(DevExpressBin)' == ''"
+           Text="Chưa cấu hình DevExpressBin. Hãy sửa Directory.Build.props hoặc truyền /p:DevExpressBin=..." />
+    <Error Condition="!Exists('$(DevExpressBin)')"
+           Text="Không tìm thấy thư mục DevExpress: $(DevExpressBin). Hãy cài/Repair DevExpress WinForms 23.2 hoặc sửa Directory.Build.props." />
+    <Error Condition="!Exists('%(_RequiredDevExpressAssembly.Identity)')"
+           Text="Thiếu %(_RequiredDevExpressAssembly.Filename)%(_RequiredDevExpressAssembly.Extension) trong $(DevExpressBin). Chạy tools\verify_devexpress_references.cmd để kiểm tra đầy đủ." />
+
+    <!-- Kiểm tra ngay trong mọi lần Build/Designer load: tất cả DLL phải cùng service patch. -->
+    <GetAssemblyIdentity AssemblyFiles="$(DevExpressBin)\DevExpress.Data.v23.2.dll">
+      <Output TaskParameter="Assemblies" ItemName="_DevExpressBaselineIdentity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <_DevExpressBaselineVersion>@(_DevExpressBaselineIdentity-&gt;'%(Version)')</_DevExpressBaselineVersion>
+    </PropertyGroup>
+    <Error Condition="$([System.String]::Copy('$(_DevExpressBaselineVersion)').StartsWith('23.2.')) == 'False'"
+           Text="DevExpress.Data đang có version $(_DevExpressBaselineVersion), nhưng solution yêu cầu nhánh 23.2.x.x." />
+
+    <GetAssemblyIdentity AssemblyFiles="@(_RequiredDevExpressAssembly)">
+      <Output TaskParameter="Assemblies" ItemName="_DevExpressResolvedIdentity" />
+    </GetAssemblyIdentity>
+    <Error Condition="'%(_DevExpressResolvedIdentity.Version)' != '$(_DevExpressBaselineVersion)'"
+           Text="Các DLL DevExpress không cùng service patch. Cần $(_DevExpressBaselineVersion), nhưng %(_DevExpressResolvedIdentity.Identity) có version %(_DevExpressResolvedIdentity.Version). Hãy Repair DevExpress 23.2, không chép DLL riêng lẻ từ máy khác." />
+  </Target>
+</Project>

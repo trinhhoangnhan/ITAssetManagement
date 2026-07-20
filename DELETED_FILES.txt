@@ -1,0 +1,17 @@
+Database/03_Stored_Procedures_v1.0.0.sql
+Docs/DESIGNER_FIX_v1.0.1.md
+Docs/DESIGNER_FIX_v1.0.2.md
+Docs/DESIGNER_FIX_v1.0.3.md
+Docs/Database_Analysis.md
+Docs/INSTALLATION_GUIDE_v1.0.0.md
+Docs/INSTALLATION_GUIDE_v1.0.1.md
+Docs/INSTALLATION_GUIDE_v1.0.2.md
+Docs/INSTALLATION_GUIDE_v1.0.3.md
+Docs/REQUIREMENTS_ANALYSIS_v1.0.0.md
+Docs/REQUIREMENTS_ANALYSIS_v1.0.1.md
+Docs/STATIC_VALIDATION_v1.0.2.md
+Docs/STATIC_VALIDATION_v1.0.3.md
+src/ITAssetManagement.UI/Forms/frmDangKySinhTracHoc.Designer.cs
+src/ITAssetManagement.UI/Forms/frmDangKySinhTracHoc.cs
+src/ITAssetManagement.UI/Forms/frmTaiKhoanNguoiDung.Designer.cs
+src/ITAssetManagement.UI/Forms/frmTaiKhoanNguoiDung.cs

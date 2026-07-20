@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A4444444-4444-4444-8444-444444444444}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ITAssetManagement</RootNamespace>
+    <AssemblyName>ITAssetManagement</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <StartupObject>ITAssetManagement.Program</StartupObject>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.XtraCharts.v23.2.UI, Version=23.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <!-- DevExpress Charts are declared explicitly in the UI project so Visual Studio/WinForms Designer resolves ChartControl reliably. -->
+    <Reference Include="DevExpress.Charts.v23.2.Core">
+      <HintPath>$(DevExpressBin)\DevExpress.Charts.v23.2.Core.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v23.2">
+      <HintPath>$(DevExpressBin)\DevExpress.XtraCharts.v23.2.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\uctTepDinhKem.Designer.cs">
+      <DependentUpon>uctTepDinhKem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctTepDinhKem.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\uctDashboardThietBi.Designer.cs">
+      <DependentUpon>uctDashboardThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctDashboardThietBi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\frmBaoCaoThietBi.Designer.cs">
+      <DependentUpon>frmBaoCaoThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmBaoCaoThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmChungLoaiThietBi.Designer.cs">
+      <DependentUpon>frmChungLoaiThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmChungLoaiThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmCrudBase.Designer.cs">
+      <DependentUpon>frmCrudBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmCrudBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDatabaseConnection.Designer.cs">
+      <DependentUpon>frmDatabaseConnection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDatabaseConnection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFtpSettings.Designer.cs">
+      <DependentUpon>frmFtpSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFtpSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFileViewer.Designer.cs">
+      <DependentUpon>frmFileViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFileViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPrinterSettings.Designer.cs">
+      <DependentUpon>frmPrinterSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPrinterSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDonVi.Designer.cs">
+      <DependentUpon>frmDonVi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDonVi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDonViToaNha.Designer.cs">
+      <DependentUpon>frmDonViToaNha.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDonViToaNha.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmHangMucCauHinh.Designer.cs">
+      <DependentUpon>frmHangMucCauHinh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmHangMucCauHinh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmHangSanXuat.Designer.cs">
+      <DependentUpon>frmHangSanXuat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmHangSanXuat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmModelThietBi.Designer.cs">
+      <DependentUpon>frmModelThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmModelThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmNhanVien.Designer.cs">
+      <DependentUpon>frmNhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmNhanVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmNhanVienDonVi.Designer.cs">
+      <DependentUpon>frmNhanVienDonVi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmNhanVienDonVi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPhong.Designer.cs">
+      <DependentUpon>frmPhong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmThietBi.Designer.cs">
+      <DependentUpon>frmThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPhieuThietBi.Designer.cs">
+      <DependentUpon>frmPhieuThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPhieuThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmInNhanThietBi.Designer.cs">
+      <DependentUpon>frmInNhanThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmInNhanThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\Code128Renderer.cs">
+    </Compile>
+    <Compile Include="Helpers\MovementPrintService.cs">
+    </Compile>
+    <Compile Include="Helpers\PrinterConfigurationStore.cs">
+    </Compile>
+    <Compile Include="Helpers\ReportPrinterService.cs">
+    </Compile>
+    <Compile Include="Reports\rptPhieuThietBi.Designer.cs">
+      <DependentUpon>rptPhieuThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPhieuThietBi.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Forms\frmGhiNhanViTri.Designer.cs">
+      <DependentUpon>frmGhiNhanViTri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmGhiNhanViTri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmBaoTriThietBi.Designer.cs">
+      <DependentUpon>frmBaoTriThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmBaoTriThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSuCoThietBi.Designer.cs">
+      <DependentUpon>frmSuCoThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSuCoThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmThanhLyThietBi.Designer.cs">
+      <DependentUpon>frmThanhLyThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmThanhLyThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmNhacBaoTri.Designer.cs">
+      <DependentUpon>frmNhacBaoTri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmNhacBaoTri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\OperationalPrintService.cs" />
+    <Compile Include="Reports\rptPhieuNghiepVu.Designer.cs">
+      <DependentUpon>rptPhieuNghiepVu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptPhieuNghiepVu.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\rptNhanThietBi.Designer.cs">
+      <DependentUpon>rptNhanThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rptNhanThietBi.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Forms\frmTinhTrangThietBi.Designer.cs">
+      <DependentUpon>frmTinhTrangThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmTinhTrangThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmToaNha.Designer.cs">
+      <DependentUpon>frmToaNha.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmToaNha.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmTrangThaiThietBi.Designer.cs">
+      <DependentUpon>frmTrangThaiThietBi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmTrangThaiThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\CatalogTemplateRegistry.cs" />
+    <Compile Include="Helpers\SimpleXlsxService.cs" />
+    <Compile Include="Helpers\DesignModeHelper.cs">
+    </Compile>
+    <Compile Include="Helpers\UiHelper.cs">
+    </Compile>
+    <Compile Include="Program.cs">
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+    </Compile>
+    <Compile Include="frmITAsset_Management.Designer.cs">
+      <DependentUpon>frmITAsset_Management.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmITAsset_Management.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <!-- frmITAsset_Management intentionally has no .resx. Ribbon SVG files are embedded individually and assigned in Designer.cs. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Images\Ribbon\database.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.database.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\printer.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.printer.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\ftp.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.ftp.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\exit.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.exit.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\building.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.building.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\department.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.department.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\room.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.room.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\user.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.user.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\link.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.link.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\category.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.category.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\vendor.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.vendor.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\model.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.model.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\status.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.status.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\checklist.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.checklist.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\asset.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.asset.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\allocate.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.allocate.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\return.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.return.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\label.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.label.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\maintenance.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.maintenance.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\warning.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.warning.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\report.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.report.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\Ribbon\dashboard.svg">
+      <LogicalName>ITAssetManagement.Images.Ribbon.dashboard.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Reports\rptPhieuNghiepVu.resx">
+      <DependentUpon>rptPhieuNghiepVu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptNhanThietBi.resx">
+      <DependentUpon>rptNhanThietBi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rptPhieuThietBi.resx">
+      <DependentUpon>rptPhieuThietBi.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ITAssetManagement.BUS\ITAssetManagement.BUS.csproj">
+      <Project>{A3333333-3333-4333-8333-333333333333}</Project>
+      <Name>ITAssetManagement.BUS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ITAssetManagement.DTO\ITAssetManagement.DTO.csproj">
+      <Project>{A1111111-1111-4111-8111-111111111111}</Project>
+      <Name>ITAssetManagement.DTO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="..\..\Build\DevExpress.WinForms23.2.targets" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

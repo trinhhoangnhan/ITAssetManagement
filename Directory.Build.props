@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <DevExpressBin Condition="'$(DevExpressBin)' == ''">C:\Program Files\DevExpress 23.2\Components\Bin\Framework</DevExpressBin>
+    <LangVersion>9.0</LangVersion>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+</Project>
